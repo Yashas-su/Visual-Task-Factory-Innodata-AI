@@ -1,0 +1,7 @@
+# Copy the `models:` block into a config. Keys are read ONLY from environment variables:
+#   ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY (or GEMINI_API_KEY)
+# Replace <model-id> with a model you have access to. price_in / price_out are USD per million tokens (optional, used for cost estimates).
+models:
+  - {provider: anthropic, name: claude, model: <model-id>, max_tokens: 700, price_in: 0.0, price_out: 0.0}
+  - {provider: openai,    name: gpt,    model: <model-id>, max_tokens: 700}
+  - {provider: google,    name: gemini, model: <model-id>, max_tokens: 700}

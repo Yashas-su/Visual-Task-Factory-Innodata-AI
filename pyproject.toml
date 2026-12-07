@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionprobe"
+version = "1.0.0"
+description = "VisionProbe Factory: a verified, reproducible visual task factory for high-stakes VQA evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.24",
+  "pillow>=10.1",
+  "matplotlib>=3.7",
+  "networkx>=3.0",
+  "opencv-python-headless>=4.8",
+  "scipy>=1.10",
+  "pyyaml>=6.0",
+  "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov>=4", "coverage>=7"]
+explorer = ["streamlit>=1.30", "pandas>=2.0"]
+
+[project.scripts]
+vp = "visionprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["visionprobe"]
+
+[tool.coverage.report]
+show_missing = false

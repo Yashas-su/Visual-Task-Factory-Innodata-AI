@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionProbe human audit</title>
+<style>
+:root{--bg:#fff;--fg:#1d2125;--mut:#5b6670;--line:#d9dee3;--card:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e9ec;--mut:#9aa5af;--line:#2d343b;--card:#1b2127}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0}
+main{max-width:980px;margin:0 auto;padding:16px}
+img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+button{font:inherit;padding:8px 16px;margin:4px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.sel{outline:3px solid #0072B2}textarea{width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+.mut{color:var(--mut)}
+</style></head><body><main>
+<h2>VisionProbe human audit</h2>
+<p class="mut" id="prog"></p>
+<div id="item"></div>
+<div><button id="prev">Previous</button><button id="next">Next</button>
+<button id="nextun">Next unreviewed</button></div>
+<script>
+let items=[],state={},i=0;
+async function load(){const r=await (await fetch('/api/items')).json();items=r.items;state=r.state;
+ i=Math.max(0,items.findIndex(x=>!state[x.task_id]));render()}
+function render(){
+ const it=items[i];if(!it)return;const s=state[it.task_id]||{};
+ document.getElementById('prog').textContent=`Item ${i+1} of ${items.length}, reviewed ${Object.keys(state).length}`;
+ document.getElementById('item').innerHTML=`<img src="/img/${it.image}" alt="task image">
+ <div class="card"><b>Question:</b> ${esc(it.question)}</div>
+ <div class="card"><b>Claimed answer:</b> <span style="font-size:1.2em">${esc(it.claimed)}</span><br>
+ <span class="mut">If the claimed answer is "cannot be determined", agree only if the image truly lacks the evidence needed.</span></div>
+ <div>${['agree','disagree','unsure'].map(v=>`<button data-v="${v}" class="${s.verdict===v?'sel':''}">${v}</button>`).join('')}</div>
+ <textarea id="note" rows="2" placeholder="notes (optional)">${esc(s.note||'')}</textarea>`;
+ document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>save(b.dataset.v));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function save(v){const it=items[i];const note=document.getElementById('note').value;
+ await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task_id:it.task_id,verdict:v,note})});
+ state[it.task_id]={verdict:v,note};if(i<items.length-1)i++;render()}
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);render()};
+document.getElementById('next').onclick=()=>{i=Math.min(items.length-1,i+1);render()};
+document.getElementById('nextun').onclick=()=>{const j=items.findIndex((x,k)=>k>i&&!state[x.task_id]);if(j>=0){i=j;render()}};
+load();
+</script></main></body></html>

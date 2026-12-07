@@ -1,0 +1,15 @@
+name: quick
+seed: 1234
+out_dir: data/quick
+packs: [charts, circuits, medlabels, floorplans, documents]
+n_base_per_pack: 20
+twin_fraction: 0.4
+abstain_fraction: 0.4
+honest_pairs: true
+perturb_subset: 3
+repeats: 3
+repeat_subset: 20
+bootstrap_samples: 500
+audit_tasks: 40
+human_audit_seed_tasks: 110
+mutation_trials: 20

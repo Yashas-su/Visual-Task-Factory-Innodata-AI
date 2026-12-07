@@ -1,0 +1,16 @@
+services:
+  test:
+    build: .
+    command: make test
+  quick:
+    build: .
+    command: vp all --mock --config quick
+    volumes:
+      - ./data:/app/data
+  audit:
+    build: .
+    command: python tools/human_audit_app/server.py --data data/quick --items audit/items.json --auditor ${AUDITOR:-auditor1} --port 8765
+    ports: ["8765:8765"]
+    volumes:
+      - ./data:/app/data
+      - ./audit:/app/audit

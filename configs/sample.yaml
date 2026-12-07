@@ -1,0 +1,15 @@
+# Small configuration used to produce sample_outputs/ (about 80 tasks with images, one mock evaluation run, reports).
+name: sample
+seed: 99
+out_dir: data/sample
+n_base_per_pack: 5
+twin_fraction: 0.5
+abstain_fraction: 0.5
+honest_pair_target: 4
+perturb_subset: 1
+perturb_kinds: [jpeg, blur, rotate]
+perturb_severities: [1, 3]
+repeats: 3
+repeat_subset: 6
+bootstrap_samples: 300
+mutation_trials: 15

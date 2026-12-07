@@ -1,0 +1,26 @@
+# Full-scale dataset: 5 domains x 320 verified base tasks = 1,600 base tasks, plus twins, abstention variants,
+# honest/distorted pairs and perturbed copies. Add real models under `models:` (see models.example.yaml) or pass --mock.
+name: full
+seed: 2026
+out_dir: data/full
+packs: [charts, circuits, medlabels, floorplans, documents]
+n_base_per_pack: 320
+max_attempt_factor: 12
+twin_fraction: 0.4
+abstain_fraction: 0.4
+honest_pairs: true
+honest_pair_target: 120
+perturb_subset: 12
+conditions: [direct, reasoning]
+repeats: 3
+repeat_subset: 60
+controls: true
+decomposition: true
+concurrency: 8
+max_retries: 5
+bootstrap_samples: 1000
+audit_tasks: 120
+human_audit_seed_tasks: 120
+mutation_trials: 60
+cache_dir: cache
+models: []
